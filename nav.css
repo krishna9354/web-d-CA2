@@ -1,0 +1,15 @@
+nav {
+    display: flex; justify-content: space-between;
+    padding: 10px 20px; background: rgb(108, 83, 83); color: white;
+}
+.menu {
+    display: flex; gap: 20px; list-style: none;
+}
+.menu li:hover {color: yellow;}
+.hamburger {display: none; cursor: pointer;}
+
+@media (max-width: 600px) {
+    .menu {display: none; flex-direction: column;}
+    #menu-toggle:checked ~ .menu {display: flex;}
+    .hamburger {display: block;}
+}

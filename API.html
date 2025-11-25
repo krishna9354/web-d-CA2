@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random User Info</title>
+    <style>
+        body { font-family: Arial; }
+        #card {
+            padding: 20px;
+            width: 250px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+        }
+        img { border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+<h2>Random User Information</h2>
+
+<button onclick="getUser()">Get Random User</button>
+
+<br><br>
+
+<div id="card"></div>
+
+<script>
+function getUser() {
+    fetch("https://randomuser.me/api/")
+    .then(response => response.json())
+    .then(data => {
+        let user = data.results[0];
+
+        document.getElementById("card").innerHTML = `
+            <img src="${user.picture.large}" width="120"><br><br>
+            <b>Name:</b> ${user.name.first} ${user.name.last}<br>
+            <b>Email:</b> ${user.email}
+        `;
+    })
+    .catch(err => console.log("Error:", err));
+}
+</script>
+
+</body>
+</html>

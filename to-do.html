@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>To-Do App</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 25px;
+            width: 350px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-top: 0;
+        }
+
+        #task {
+            padding: 10px;
+            width: 70%;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        #addBtn {
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        #addBtn:hover {
+            background: #005fcc;
+        }
+
+        ul {
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        li {
+            background: #f7f7f7;
+            padding: 10px;
+            list-style: none;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #007bff;
+            transition: 0.3s;
+        }
+
+        li:hover {
+            background: #eee;
+        }
+
+        li.completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+
+        .deleteBtn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .deleteBtn:hover {
+            background: darkred;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>To-Do List</h2>
+
+    <input id="task" type="text" placeholder="New Task">
+    <button id="addBtn" onclick="addTask()">Add</button>
+
+    <ul id="list"></ul>
+</div>
+
+<script>
+function addTask() {
+    let t = document.getElementById("task").value.trim();
+    if (t === "") return;
+
+    let li = document.createElement("li");
+    li.innerHTML = `
+        <span>${t}</span>
+        <button class="deleteBtn" onclick="this.parentElement.remove()">Delete</button>
+    `;
+
+    // Mark completed on clicking the text
+    li.querySelector("span").onclick = () => {
+        li.classList.toggle("completed");
+    };
+
+    document.getElementById("list").appendChild(li);
+    document.getElementById("task").value = "";
+}
+</script>
+
+</body>
+</html>

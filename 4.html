@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Responsive Nav</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        nav {
+            background: #111;
+            color: white;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .menu li {
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu li:hover {
+            color: #00d5ff;
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* Checkbox hidden */
+        #menu-toggle {
+            display: none;
+        }
+
+        /* Mobile Design */
+        @media (max-width: 700px) {
+            .menu {
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 100%;
+                flex-direction: column;
+                background: #111;
+                display: none;
+                padding: 15px 0;
+                text-align: center;
+                animation: slideDown 0.3s ease-in-out;
+            }
+
+            @keyframes slideDown {
+                from {opacity: 0; transform: translateY(-10px);}
+                to {opacity: 1; transform: translateY(0);}
+            }
+
+            /* Show menu when checkbox is checked */
+            #menu-toggle:checked ~ .menu {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+<nav>
+    <div class="logo">MySite</div>
+
+    <!-- Hidden checkbox -->
+    <input type="checkbox" id="menu-toggle">
+
+    <!-- Hamburger icon -->
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+
+    <!-- Navigation menu -->
+    <ul class="menu">
+        <li>Home</li>
+        <li>About</li>
+        <li>Services</li>
+        <li>Portfolio</li>
+        <li>Contact</li>
+    </ul>
+</nav>
+
+</body>
+</html>

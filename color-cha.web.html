@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Changer</title>
+</head>
+<body>
+
+<h2 id="colorName">Current Color: White</h2>
+<button onclick="changeColor()">Change Color</button>
+
+<script>
+    const colors = ["red", "blue", "green", "yellow", "purple"];
+    function changeColor() {
+        let random = colors[Math.floor(Math.random()*colors.length)];
+        document.body.style.background = random;
+        document.getElementById("colorName").innerText = "Current Color: " + random;
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Interest Calculator</title>
+</head>
+<body>
+
+<h2>Simple Interest Calculator</h2>
+
+<label>Principal: </label>
+<input id="p" type="number" placeholder="Enter Principal"><br><br>
+
+<label>Rate (%): </label>
+<input id="r" type="number" placeholder="Enter Rate"><br><br>
+
+<label>Time (Years): </label>
+<input id="t" type="number" placeholder="Enter Time"><br><br>
+
+<button onclick="calculate()">Calculate Interest</button>
+
+<h3 id="result"></h3>
+
+<script type="module">
+    import { calculateInterest } from "./interest.js";
+    import { showResult } from "./display.js";
+
+    window.calculate = function () {
+        let p = parseFloat(document.getElementById("p").value);
+        let r = parseFloat(document.getElementById("r").value);
+        let t = parseFloat(document.getElementById("t").value);
+
+        const interest = calculateInterest(p, r, t);
+        showResult(interest);
+    }
+</script>
+
+</body>
+</html>
